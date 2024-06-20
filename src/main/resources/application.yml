@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: kispstock
+  profiles:
+    active: local
+  cloud:
+    compatibility-verifier:
+      enabled: false
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+
+logging:
+  level:
+    com.example.kispstock.infra.kis.KisClient: DEBUG
+
+api:
+  kis:
+    url: ${KIS_URL:https://openapi.koreainvestment.com:9443}
+    appkey: ${KIS_APPKEY:your-app-key}
+    appsecret: ${KIS_APPSECRET:your-app-secret}
+    authorization: ${KIS_AUTHORIZATION:your-authorization-token}
+    websocket:
+      uri: ${KIS_WEBSOCKET_URI:ws://ops.koreainvestment.com:31000}
