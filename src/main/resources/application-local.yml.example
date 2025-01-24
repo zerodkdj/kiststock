@@ -1,0 +1,11 @@
+# Copy this file to application-local.yml and fill in your actual API credentials
+# application-local.yml is ignored by git for security
+
+api:
+  kis:
+    url: https://openapi.koreainvestment.com:9443
+    appkey: your-kis-app-key-here
+    appsecret: your-kis-app-secret-here
+    authorization: Bearer your-authorization-token-here
+    websocket:
+      uri: ws://ops.koreainvestment.com:31000
